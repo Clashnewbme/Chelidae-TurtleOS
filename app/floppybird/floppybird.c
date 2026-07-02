@@ -235,5 +235,6 @@ int main() {
 			startTime = uptime();
 		}
 		updateWindow(&programWindow);
+		__asm__("hlt");
 	}
 }

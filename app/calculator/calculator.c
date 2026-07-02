@@ -430,6 +430,7 @@ int main(int argc, char *argv[]) {
 
 	while (1) {
 		updateWindow(&calcWindow);
+		__asm__("hlt");
 	}
 
 	return 0;

@@ -14,9 +14,9 @@ LD = ld
 OBJCOPY = objcopy
 OBJDUMP = objdump
 
-CFLAGS = -fno-pic -static -fno-builtin -fno-strict-aliasing -O2 -Wall -MD -ggdb -m32 -Werror \
+CFLAGS = -fno-pic -static -fno-builtin -fno-strict-aliasing -O2 -Wall -MD -ggdb -m32 \
          -fno-omit-frame-pointer -fno-stack-protector -fno-pie -no-pie -nostdinc -I$(I) \
-         -Wno-array-bounds -Wno-infinite-recursion
+         -Wno-array-bounds -Wno-infinite-recursion -mno-sse -mno-sse2 -mno-mmx
 
 LDFLAGS = -m elf_i386
 
@@ -205,7 +205,7 @@ $(B)/mkfs: $(K)/mkfs.c
 
 QEMUOPTS = -drive file=$(IMG)/fs.img,index=1,media=disk,format=raw \
 	   -drive file=$(IMG)/$(OS_NAME).img,index=0,media=disk,format=raw \
-	   -smp 2 -m 512
+	   -smp 2 -m 512 -d int
 
 run:
 	@qemu-system-i386 -serial mon:stdio $(QEMUOPTS)

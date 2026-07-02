@@ -29,6 +29,7 @@ static struct mp *mpsearch1(uint a, int len) {
 	uchar *e, *p, *addr;
 
 	addr = P2V(a);
+	if(addr == 0) return 0;
 	e = addr + len;
 	for (p = addr; p < e; p += sizeof(struct mp))
 		if (memcmp(p, "_MP_", 4) == 0 && sum(p, sizeof(struct mp)) == 0)
