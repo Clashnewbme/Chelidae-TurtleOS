@@ -611,6 +611,7 @@ void updateScreen() {
 	memmove(screen, screen_buf, screen_size);
 
 	release(&wmlock);
+	__asm__("hlt");
 }
 
 int createWindow(window_p window, char *title) {

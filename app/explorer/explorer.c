@@ -933,6 +933,7 @@ int main(int argc, char *argv[]) {
 					 ITEM_HEIGHT);
 			}
 		}
+		__asm__("hlt");
 	}
 
 	return 0;
